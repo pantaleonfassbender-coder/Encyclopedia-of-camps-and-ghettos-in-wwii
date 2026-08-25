@@ -1,0 +1,184 @@
+[
+ {
+  "name": "Early Camps",
+  "entries": 110,
+  "mains": 0,
+  "from": 17,
+  "to": 179
+ },
+ {
+  "name": "Arbeitsdorf",
+  "entries": 0,
+  "mains": 1,
+  "from": 197,
+  "to": 197
+ },
+ {
+  "name": "Auschwitz",
+  "entries": 39,
+  "mains": 3,
+  "from": 203,
+  "to": 274
+ },
+ {
+  "name": "Bergen-Belsen",
+  "entries": 3,
+  "mains": 1,
+  "from": 277,
+  "to": 286
+ },
+ {
+  "name": "Buchenwald",
+  "entries": 117,
+  "mains": 1,
+  "from": 289,
+  "to": 440
+ },
+ {
+  "name": "Dachau",
+  "entries": 124,
+  "mains": 1,
+  "from": 441,
+  "to": 558
+ },
+ {
+  "name": "Flossenbürg",
+  "entries": 76,
+  "mains": 1,
+  "from": 559,
+  "to": 689
+ },
+ {
+  "name": "Gross-Rosen",
+  "entries": 94,
+  "mains": 1,
+  "from": 693,
+  "to": 811
+ },
+ {
+  "name": "Herzogenbusch",
+  "entries": 12,
+  "mains": 1,
+  "from": 813,
+  "to": 821
+ },
+ {
+  "name": "Hinzert",
+  "entries": 27,
+  "mains": 1,
+  "from": 823,
+  "to": 844
+ },
+ {
+  "name": "Kauen",
+  "entries": 8,
+  "mains": 1,
+  "from": 847,
+  "to": 858
+ },
+ {
+  "name": "Krakau-Plaszow",
+  "entries": 5,
+  "mains": 1,
+  "from": 861,
+  "to": 872
+ },
+ {
+  "name": "Lublin-Majdanek",
+  "entries": 9,
+  "mains": 1,
+  "from": 875,
+  "to": 893
+ },
+ {
+  "name": "Mauthausen",
+  "entries": 44,
+  "mains": 1,
+  "from": 899,
+  "to": 963
+ },
+ {
+  "name": "Mittelbau",
+  "entries": 26,
+  "mains": 1,
+  "from": 965,
+  "to": 1002
+ },
+ {
+  "name": "Natzweiler",
+  "entries": 56,
+  "mains": 1,
+  "from": 1003,
+  "to": 1070
+ },
+ {
+  "name": "Neuengamme",
+  "entries": 77,
+  "mains": 1,
+  "from": 1073,
+  "to": 1184
+ },
+ {
+  "name": "Ravensbrück",
+  "entries": 28,
+  "mains": 1,
+  "from": 1187,
+  "to": 1227
+ },
+ {
+  "name": "Riga-Kaiserwald",
+  "entries": 14,
+  "mains": 1,
+  "from": 1229,
+  "to": 1252
+ },
+ {
+  "name": "Sachsenhausen",
+  "entries": 65,
+  "mains": 1,
+  "from": 1255,
+  "to": 1350
+ },
+ {
+  "name": "SS-Baubrigaden",
+  "entries": 39,
+  "mains": 0,
+  "from": 1353,
+  "to": 1417
+ },
+ {
+  "name": "Stutthof",
+  "entries": 58,
+  "mains": 1,
+  "from": 1419,
+  "to": 1488
+ },
+ {
+  "name": "Vaivara",
+  "entries": 18,
+  "mains": 1,
+  "from": 1491,
+  "to": 1508
+ },
+ {
+  "name": "Warschau",
+  "entries": 0,
+  "mains": 1,
+  "from": 1511,
+  "to": 1511
+ },
+ {
+  "name": "Wewelsburg",
+  "entries": 0,
+  "mains": 1,
+  "from": 1517,
+  "to": 1517
+ },
+ {
+  "name": "Youth Camps",
+  "entries": 3,
+  "mains": 0,
+  "from": 1527,
+  "to": 1532
+ }
+]

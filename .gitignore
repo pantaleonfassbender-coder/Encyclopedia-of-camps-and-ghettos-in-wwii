@@ -1,0 +1,4 @@
+# The Encyclopedia itself never enters this repository.
+*.pdf
+.DS_Store
+Thumbs.db

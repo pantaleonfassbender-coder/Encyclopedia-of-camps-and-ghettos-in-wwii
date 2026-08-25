@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camps of Volume I · A Research Apparatus for the USHMM Encyclopedia of Camps and Ghettos</title>
+<meta name="description" content="A scholarly apparatus for Volume I of the USHMM Encyclopedia of Camps and Ghettos, 1933–1945: a register of 1,052 camp entries with page anchors, an organization and enterprise concordance for forced-labor research, a map of the main camps, a concordance over the reader's own copy, and a citation-bound dialogue. No text of the Encyclopedia is reproduced.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' font-size='24'>▦</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/overview">
+    <span class="mark">▦</span>
+    <span class="brandtext">
+      <strong>Camps of Volume I</strong>
+      <em>A research apparatus for the USHMM Encyclopedia of Camps and Ghettos</em>
+    </span>
+  </a>
+  <nav id="nav">
+    <a href="#/overview" data-v="overview">Overview</a>
+    <a href="#/register" data-v="register">Register</a>
+    <a href="#/systems" data-v="systems">Camp systems</a>
+    <a href="#/firms" data-v="firms">Organizations</a>
+    <a href="#/map" data-v="map">Map</a>
+    <a href="#/concordance" data-v="concordance">Concordance</a>
+    <a href="#/dialogue" data-v="dialogue">Dialogue</a>
+  </nav>
+  <button id="unlockBtn" class="unlock" title="Open your own copies">
+    <span id="unlockDot" class="dot"></span><span id="unlockLabel">0 of 2 open</span>
+  </button>
+</header>
+
+<main id="view"></main>
+
+<footer>
+  <p><a href="#/method">Method, sources and limits →</a> · <a href="#/privacy">Privacy</a> · <a href="#/imprint">Legal notice</a></p>
+  <p><strong>Rights.</strong> <em>The United States Holocaust Memorial Museum Encyclopedia of Camps and
+  Ghettos, 1933–1945</em>, Volume I (ed. Geoffrey P. Megargee, Bloomington: Indiana University Press in
+  association with the USHMM, 2009) is in copyright, and this site reproduces none of its text. What it
+  holds is derived data and editorial matter written for this site: an entry register with page anchors, a
+  concordance of the organizations and enterprises named in the volume with the camp entries that name
+  them, and curated coordinates of the main camps. Full-text functions operate solely on a copy you load
+  into your own browser, which is never uploaded. The USHMM distributes Volume I as freely downloadable
+  PDFs on its own website; that distribution does not place the work in the public domain.</p>
+  <p>All rights in the Encyclopedia rest with the United States Holocaust Memorial Museum and Indiana
+  University Press. This site is a private research instrument and is not affiliated with, or endorsed by,
+  either institution.</p>
+</footer>
+
+<div id="unlockModal" class="modal" hidden>
+  <div class="modalbox">
+    <button class="closex" id="closeUnlock">×</button>
+    <h2>Open the Encyclopedia from your own copy</h2>
+    <p>Full-text functions run <strong>entirely in your browser</strong>. Drop in the PDF of Part A or
+    Part B — the USHMM offers both for download on its website — and this page will identify which part it
+    is, read its text layer, and store it in your own device storage. Nothing is uploaded; only the
+    passages you actively query in the dialogue leave your machine.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="pdfInput" accept="application/pdf" multiple hidden>
+      <span class="dropicon">⇪</span>
+      <span>Drop one or both PDFs here, or click to choose</span>
+      <small>The part is recognised from its front matter and extent; where that is not conclusive you are asked which part it is</small>
+    </label>
+    <div id="unlockProgress" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="progressText" class="mono"></p>
+    </div>
+    <div id="unlockState" class="statebox"></div>
+    <h3 style="margin-top:1.4rem;font-size:1rem">Status</h3>
+    <p class="fine" style="margin:.2rem 0 0">Each part can also be opened from a named file directly, which
+    overrides the recognition, and removed again if the wrong volume was filed under it.</p>
+    <table id="unlockTable" class="unlocktbl"></table>
+    <div class="modalfoot">
+      <button id="forgetBtn" class="ghost">Clear all stored text</button>
+      <span class="fine">Opening a part enables the concordance, page-exact citation of hits, and the evidence mode of the dialogue.</span>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

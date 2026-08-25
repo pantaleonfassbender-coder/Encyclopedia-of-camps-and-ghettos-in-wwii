@@ -1,0 +1,33 @@
+{
+ "_note": "Curated coordinates of the main camps and youth camps of Volume I, at the accuracy of the present-day memorial site or town. They are editorial orientation, not part of the Encyclopedia's data; subcamps are not yet geocoded.",
+ "camps": [
+  { "name": "Arbeitsdorf Main Camp", "lat": 52.4327, "lon": 10.7865, "place": "Fallersleben / Wolfsburg, Germany", "page": 197 },
+  { "name": "Auschwitz I Main Camp", "lat": 50.0275, "lon": 19.2036, "place": "Oświęcim, Poland", "page": 203 },
+  { "name": "Auschwitz II-Birkenau Main Camp", "lat": 50.0344, "lon": 19.1810, "place": "Brzezinka, Poland", "page": 209 },
+  { "name": "Auschwitz III-Monowitz Main Camp", "lat": 50.0264, "lon": 19.2745, "place": "Monowice, Poland", "page": 215 },
+  { "name": "Bergen-Belsen Main Camp", "lat": 52.7586, "lon": 9.9075, "place": "Lohheide, Germany", "page": 277 },
+  { "name": "Buchenwald Main Camp", "lat": 51.0219, "lon": 11.2489, "place": "Ettersberg near Weimar, Germany", "page": 289 },
+  { "name": "Dachau Main Camp", "lat": 48.2699, "lon": 11.4683, "place": "Dachau, Germany", "page": 441 },
+  { "name": "Flossenbürg Main Camp", "lat": 49.7352, "lon": 12.3567, "place": "Flossenbürg, Germany", "page": 559 },
+  { "name": "Gross-Rosen Main Camp", "lat": 50.9997, "lon": 16.2744, "place": "Rogoźnica, Poland", "page": 693 },
+  { "name": "Herzogenbusch Main Camp (Vught)", "lat": 51.6469, "lon": 5.2822, "place": "Vught, Netherlands", "page": 813 },
+  { "name": "Hinzert Main Camp", "lat": 49.6883, "lon": 6.8983, "place": "Hinzert-Pölert, Germany", "page": 823 },
+  { "name": "Kauen Main Camp (Kaunas)", "lat": 54.9428, "lon": 23.8536, "place": "Kaunas, Lithuania", "page": 847 },
+  { "name": "Krakau-Plaszow Main Camp", "lat": 50.0281, "lon": 19.9702, "place": "Kraków-Płaszów, Poland", "page": 861 },
+  { "name": "Lublin Main Camp (Majdanek)", "lat": 51.2223, "lon": 22.6003, "place": "Lublin, Poland", "page": 875 },
+  { "name": "Mauthausen Main Camp", "lat": 48.2561, "lon": 14.5019, "place": "Mauthausen, Austria", "page": 899 },
+  { "name": "Mittelbau Main Camp (Dora)", "lat": 51.5346, "lon": 10.7480, "place": "Nordhausen, Germany", "page": 965 },
+  { "name": "Natzweiler Main Camp (Struthof)", "lat": 48.4548, "lon": 7.2532, "place": "Natzwiller, France", "page": 1003 },
+  { "name": "Neuengamme Main Camp", "lat": 53.4302, "lon": 10.2325, "place": "Hamburg-Neuengamme, Germany", "page": 1073 },
+  { "name": "Ravensbrück Main Camp", "lat": 53.1908, "lon": 13.1686, "place": "Fürstenberg/Havel, Germany", "page": 1187 },
+  { "name": "Riga-Kaiserwald Main Camp (Mežaparks)", "lat": 57.0130, "lon": 24.1587, "place": "Rīga, Latvia", "page": 1229 },
+  { "name": "Sachsenhausen Main Camp", "lat": 52.7660, "lon": 13.2644, "place": "Oranienburg, Germany", "page": 1255 },
+  { "name": "Stutthof Main Camp", "lat": 54.3275, "lon": 19.1517, "place": "Sztutowo, Poland", "page": 1419 },
+  { "name": "Vaivara Main Camp", "lat": 59.3728, "lon": 27.7683, "place": "Vaivara, Estonia", "page": 1491 },
+  { "name": "Warschau Main Camp", "lat": 52.2450, "lon": 20.9932, "place": "Warsaw, Poland", "page": 1511 },
+  { "name": "Wewelsburg Main Camp (Niederhagen)", "lat": 51.6069, "lon": 8.6510, "place": "Büren-Wewelsburg, Germany", "page": 1517 },
+  { "name": "Youth Custody Camp Litzmannstadt", "lat": 51.7833, "lon": 19.4667, "place": "Łódź, Poland", "page": 1527, "youth": true },
+  { "name": "Youth Protection Camp Moringen", "lat": 51.7014, "lon": 9.8708, "place": "Moringen, Germany", "page": 1530, "youth": true },
+  { "name": "Youth Protection Camp Uckermark", "lat": 53.1936, "lon": 13.1750, "place": "Fürstenberg/Havel, Germany", "page": 1532, "youth": true }
+ ]
+}

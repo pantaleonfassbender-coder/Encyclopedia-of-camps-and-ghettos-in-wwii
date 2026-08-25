@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  If you use the datasets of this repository (entry register, organization
+  concordance, coordinates), a citation is appreciated though not required —
+  they are CC0. Cite the Encyclopedia itself, not this apparatus, for anything
+  historical.
+title: >-
+  Camps of Volume I — a research apparatus for the USHMM Encyclopedia of
+  Camps and Ghettos, Volume I
+type: software
+authors:
+  - family-names: Fassbender
+    given-names: Pantaleon
+repository-code: https://github.com/pantaleonfassbender-coder/Encyclopedia-of-camps-and-ghettos-in-wwii
+license: MIT
+year: 2026
+references:
+  - type: book
+    title: >-
+      The United States Holocaust Memorial Museum Encyclopedia of Camps and
+      Ghettos, 1933–1945. Volume I: Early Camps, Youth Camps, and Concentration
+      Camps and Subcamps under the SS-Business Administration Main Office (WVHA)
+    editors:
+      - family-names: Megargee
+        given-names: Geoffrey P.
+    publisher:
+      name: Indiana University Press in association with the United States Holocaust Memorial Museum
+    year: 2009

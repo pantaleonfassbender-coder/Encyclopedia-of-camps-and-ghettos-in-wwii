@@ -1,0 +1,30 @@
+[
+ {
+  "id": "parta",
+  "kurz": "Part A",
+  "titel": "Encyclopedia of Camps and Ghettos, 1933–1945, Volume I, Part A",
+  "beschreibung": "Front matter, the early National Socialist camps of 1933–1939, the genesis of the WVHA system, and the camp systems Arbeitsdorf through Kauen: Auschwitz, Bergen-Belsen, Buchenwald, Dachau, Flossenbürg, Gross-Rosen, Herzogenbusch, Hinzert.",
+  "pdf_seiten": 900,
+  "gedruckt_von": 1,
+  "gedruckt_bis": 860,
+  "offset": 40,
+  "body_von": 40,
+  "body_bis": 899,
+  "rechte": "copyright",
+  "zitierweise": "Enc. I, p. n"
+ },
+ {
+  "id": "partb",
+  "kurz": "Part B",
+  "titel": "Encyclopedia of Camps and Ghettos, 1933–1945, Volume I, Part B",
+  "beschreibung": "The camp systems Krakau-Plaszow through Wewelsburg — Lublin-Majdanek, Mauthausen, Mittelbau, Natzweiler, Neuengamme, Ravensbrück, Riga-Kaiserwald, Sachsenhausen, the SS-Baubrigaden, Stutthof, Vaivara, Warschau — the youth camps, and the apparatus: abbreviations, contributors, and the three indexes.",
+  "pdf_seiten": 822,
+  "gedruckt_von": 861,
+  "gedruckt_bis": 1660,
+  "offset": -838,
+  "body_von": 22,
+  "body_bis": 695,
+  "rechte": "copyright",
+  "zitierweise": "Enc. I, p. n"
+ }
+]
