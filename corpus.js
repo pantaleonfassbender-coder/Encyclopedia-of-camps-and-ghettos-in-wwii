@@ -41,13 +41,29 @@ const dbDel = k => tx("readwrite", s => s.delete(k));
 const dbKeys = () => tx("readonly", s => s.getAllKeys()).catch(() => []);
 
 /* ---------------------------------------------------------- normalise */
-const LIG = [[/ﬀ/g, "ff"], [/ﬁ/g, "fi"], [/ﬂ/g, "fl"], [/ﬃ/g, "ffi"], [/ﬄ/g, "ffl"],
-  [/ﬅ/g, "ft"], [/ﬆ/g, "st"], [/­/g, ""], [/[‘’‚]/g, "'"], [/[“”„]/g, '"'], [/ /g, " "],
+/* The f-ligatures often reach pdf.js with a spurious space inside the word
+   ("Ofﬁ ce", "Denaziﬁ cation", "Pﬂ ege"), and the spacing combining marks and
+   the Polish l-stroke are likewise separated from their base letter
+   ("Chel /mek", "Z ˙ ydom"). Both are joined here before the plain substitutions
+   below, or the word never matches a search for "Office" or "Chełmek". A
+   following lowercase letter is required, so that a slash at a genuine word
+   boundary is left alone. "ﬀ" is deliberately not joined: a word may end in
+   "ff" ("staﬀ oﬃce"), whereas none ends in "fi", "fl", "ffi" or "ffl". */
+const JOIN = [[/ﬁ (?=[a-z\u00e0-\u017e])/g, "fi"], [/ﬂ (?=[a-z\u00e0-\u017e])/g, "fl"],
+  [/ﬃ (?=[a-z\u00e0-\u017e])/g, "ffi"], [/ﬄ (?=[a-z\u00e0-\u017e])/g, "ffl"]];
+const MARK = { "˙": { z: "ż", Z: "Ż" }, "´": { z: "ź", n: "ń", s: "ś", c: "ć" },
+  "˛": { e: "ę", a: "ą" }, "˘": { z: "ž", c: "č", s: "š", n: "ň", u: "ŭ" } };
+
+const LIG = [...JOIN,
+  [/ﬀ/g, "ff"], [/ﬁ/g, "fi"], [/ﬂ/g, "fl"], [/ﬃ/g, "ffi"], [/ﬄ/g, "ffl"],
+  [/ﬅ/g, "ft"], [/ﬆ/g, "st"], [/­/g, ""], [/[‘’‚]/g, "'"],
+  [/[“”„]/g, '"'], [/ /g, " "],
   // the 2009 typesetting reaches pdf.js with spacing combining marks and the
-  // Polish l-stroke as a slash; the same table is applied in the build tools
-  [/l\//g, "ł"], [/l⁄/g, "ł"], [/L\//g, "Ł"], [/L⁄/g, "Ł"],
-  [/z˙/g, "ż"], [/Z˙/g, "Ż"], [/z´/g, "ź"], [/n´/g, "ń"], [/s´/g, "ś"],
-  [/c´/g, "ć"], [/e˛/g, "ę"], [/a˛/g, "ą"], [/z˘/g, "ž"], [/c˘/g, "č"], [/s˘/g, "š"]];
+  // Polish l-stroke as a slash, with or without a space between the two; the
+  // same table is applied in the build tools
+  [/([lL]) ?[\/⁄](?=[a-z\u00e0-\u017e])/g, (_, c) => (c === "l" ? "ł" : "Ł")],
+  [/([zZnsceau]) ?([˙´˛˘]) ?(?=[a-z\u00e0-\u017e])/g,
+    (m, c, k) => (MARK[k] && MARK[k][c]) || m]];
 export function normalize(s) {
   for (const [re, r] of LIG) s = s.replace(re, r);
   // drop the production footers ("34249_u04.indd 261 1/30/09 9:19:48 PM")

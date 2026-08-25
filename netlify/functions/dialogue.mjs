@@ -4,7 +4,7 @@
    Nothing is stored or logged. */
 
 const MODEL = process.env.DIALOG_MODEL || "claude-sonnet-4-6";
-const FALLBACK = ["claude-sonnet-4-5", "claude-3-7-sonnet-latest"];
+const FALLBACK = ["claude-sonnet-4-5", "claude-haiku-4-5"];
 
 const BASE = `You are a research instrument for Volume I of the United States Holocaust Memorial Museum Encyclopedia of Camps and Ghettos, 1933–1945 (ed. Geoffrey P. Megargee, Indiana University Press, 2009): the early National Socialist camps, the main camps and subcamps under the SS Inspectorate of Concentration Camps and the WVHA, and the youth camps.
 
@@ -91,5 +91,3 @@ function json(o, status = 200) {
     status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 }
-
-export const config = { path: "/.netlify/functions/dialogue" };

@@ -11,6 +11,13 @@ export const esc = s => String(s ?? "").replace(/[&<>"']/g, m =>
 export const nf = n => new Intl.NumberFormat("en-GB").format(n);
 export const short = (s, n) => (s || "").length > n ? s.slice(0, n - 1).trimEnd() + "…" : (s || "");
 const el = h => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+/* Search folding for the register and the organization concordance. NFD
+   strips the combining marks, but the letters that carry no decomposition —
+   the Polish l-stroke above all — have to be folded by hand, or "Chelmek"
+   never finds "Chełmek" and "Wroclaw" never finds "Wrocław". */
+const FOLD = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "þ": "th" };
+export const norm = s => String(s ?? "").toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/[łøđßæœþ]/g, c => FOLD[c]);
 export const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
 export const WORKCOLOR = { parta: "#c9a227", partb: "#7fa9c9" };
@@ -169,7 +176,6 @@ function viewRegister(args) {
   const q = view.querySelector("#q"), sys = view.querySelector("#sys"),
         kind = view.querySelector("#kind"), tb = view.querySelector("#tbl tbody"),
         count = view.querySelector("#count");
-  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   function draw() {
     const needle = norm(q.value.trim());
     const rows = [];
@@ -241,7 +247,6 @@ function viewFirms() {
   const q = view.querySelector("#q"), only = view.querySelector("#onlyFirms"),
         sort = view.querySelector("#sort"), list = view.querySelector("#list"),
         count = view.querySelector("#count");
-  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   function draw() {
     const needle = norm(q.value.trim());
     let rows = D.firms.filter(f =>
