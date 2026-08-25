@@ -32,7 +32,35 @@ DIACRITICS = [
     ("c´", "ć"), ("e˛", "ę"), ("a˛", "ą"), ("z˘", "ž"), ("c˘", "č"), ("s˘", "š"),
 ]
 
+# The f-ligatures reach pypdf with a spurious space inside the word
+# ("Ofﬁ ce", "Denaziﬁ cation", "Pﬂ ege"), and the combining marks and the
+# l-stroke are likewise separated from their base letter ("Chel /mek",
+# "Z ˙ ydom"). Both are joined before the plain substitutions, or the name
+# never matches a search for "Office" or "Chełmek". A following lowercase
+# letter is required, so a slash at a genuine word boundary is left alone.
+LIGATURES = [("ﬀ", "ff"), ("ﬁ", "fi"), ("ﬂ", "fl"), ("ﬃ", "ffi"),
+             ("ﬄ", "ffl"), ("ﬅ", "ft"), ("ﬆ", "st")]
+# "ﬀ" is deliberately not joined across the space: a word may end in "ff"
+# ("staﬀ oﬃce"), whereas none ends in "fi", "fl", "ffi" or "ffl".
+JOINABLE = {"ﬁ", "ﬂ", "ﬃ", "ﬄ"}
+MARKS = {"˙": {"z": "ż", "Z": "Ż"}, "´": {"z": "ź", "n": "ń", "s": "ś", "c": "ć"},
+         "˛": {"e": "ę", "a": "ą"}, "˘": {"z": "ž", "c": "č", "s": "š",
+                                          "n": "ň", "u": "ŭ"}}
+LOWER = "a-zà-ž"
+
+def join_artefacts(s):
+    for lig, rep in LIGATURES:
+        if lig in JOINABLE:
+            s = re.sub(re.escape(lig) + r" (?=[" + LOWER + r"])", rep, s)
+        s = s.replace(lig, rep)
+    s = re.sub(r"([lL]) ?[/\u2044](?=[" + LOWER + r"])",
+               lambda m: "ł" if m.group(1) == "l" else "Ł", s)
+    s = re.sub(r"([zZnsceau]) ?([˙´˛˘]) ?(?=[" + LOWER + r"])",
+               lambda m: MARKS.get(m.group(2), {}).get(m.group(1), m.group(0)), s)
+    return s
+
 def clean(s):
+    s = join_artefacts(s)
     for a, b in DIACRITICS:
         s = s.replace(a, b)
     s = re.sub(r"(\w)[-­]\s+(?=\w)", r"\1-", s)
